@@ -14,6 +14,10 @@
 #include "MyStaticMeshComponent.h"
 #include "MyActor.h"
 
+#include "EnhancedInputComponent.h"
+#include "Rocket.h"
+
+
 // Sets default values
 AMyPawn::AMyPawn()
 {
@@ -72,6 +76,13 @@ AMyPawn::AMyPawn()
 
 	Movement = CreateDefaultSubobject<UFloatingPawnMovement>(TEXT("Movement"));
 	Movement->MaxSpeed = MoveSpeed;
+
+	//Blueprint Class 가져오려면, Reference 뒤에 _C 를	붙여줘야함
+	static ConstructorHelpers::FClassFinder<ARocket> BP_Rocket(TEXT("/Script/Engine.Blueprint'/Game/Blueprints/BP_Rocket.BP_Rocket_C'"));
+	if (BP_Rocket.Succeeded())
+	{
+		RocketTemplate = BP_Rocket.Class;
+	}
 }
 
 // Called when the game starts or when spawned
@@ -107,11 +118,29 @@ void AMyPawn::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
 	Super::SetupPlayerInputComponent(PlayerInputComponent);
 
-	PlayerInputComponent->BindAxis(TEXT("Pitch"), this, &AMyPawn::Pitch);
+	UEnhancedInputComponent* UIC = Cast<UEnhancedInputComponent>(PlayerInputComponent);
+
+		if (UIC)
+		{
+			UIC->BindAction(IA_Rotate, ETriggerEvent::Triggered, this, &AMyPawn::Rotate);
+			UIC->BindAction(IA_Fire, ETriggerEvent::Triggered, this, &AMyPawn::Fire);
+			UIC->BindAction(IA_Boost, ETriggerEvent::Triggered, this, &AMyPawn::Boost);
+			UIC->BindAction(IA_Boost, ETriggerEvent::Completed, this, &AMyPawn::UnBoost);
+		}
+
+	/*PlayerInputComponent->BindAxis(TEXT("Pitch"), this, &AMyPawn::Pitch);
 	PlayerInputComponent->BindAxis(TEXT("Roll"), this, &AMyPawn::Roll);
 	PlayerInputComponent->BindAction(TEXT("Fire"), EInputEvent::IE_Pressed, this, &AMyPawn::Fire);
 	PlayerInputComponent->BindAction(TEXT("Boost"), EInputEvent::IE_Pressed, this, &AMyPawn::Boost);
-	PlayerInputComponent->BindAction(TEXT("Boost"), EInputEvent::IE_Released, this, &AMyPawn::UnBoost);
+	PlayerInputComponent->BindAction(TEXT("Boost"), EInputEvent::IE_Released, this, &AMyPawn::UnBoost)*/;
+}
+
+void AMyPawn::Rotate(const FInputActionValue Value)
+{
+	FVector2D Rot = Value.Get<FVector2D>();
+	Rot = Rot * UGameplayStatics::GetWorldDeltaSeconds(GetWorld()) * 60.0f;
+
+	AddActorLocalRotation(FRotator(Rot.Y, 0, Rot.X));
 }
 
 void AMyPawn::Pitch(float Value)
@@ -124,17 +153,19 @@ void AMyPawn::Roll(float Value)
 	AddActorLocalRotation(FRotator(0, 0, RotationSpeed * Value * UGameplayStatics::GetWorldDeltaSeconds(GetWorld())));
 }
 
-void AMyPawn::Fire()
+void AMyPawn::Fire(const FInputActionValue Value)
 {
 	GetWorld()->SpawnActor<AMyActor>(AMyActor::StaticClass(), Arrow->K2_GetComponentToWorld());
+	GetWorld()->SpawnActor<ARocket>(RocketTemplate, Arrow->K2_GetComponentToWorld());
+
 }
 
-void AMyPawn::Boost()
+void AMyPawn::Boost(const FInputActionValue Value)
 {
 	BoostValue = 1.0f;
 }
 
-void AMyPawn::UnBoost()
+void AMyPawn::UnBoost(const FInputActionValue Value)
 {
 	BoostValue = 0.5f;
 }

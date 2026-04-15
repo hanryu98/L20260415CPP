@@ -4,8 +4,9 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Pawn.h"
+#include "InputAction.h"
+#include <EnhancedInputLibrary.h>
 #include "MyPawn.generated.h"
-
 
 class UBoxComponent;
 class UStaticComponent;
@@ -14,6 +15,8 @@ class USpringArmComponent;
 class UCameraComponent;
 class UMyStaticMeshComponent;
 class UFloatingPawnMovement;
+class UInputAction;
+class ARocket;
 
 UCLASS()
 class L20260415CPP_API AMyPawn : public APawn
@@ -59,15 +62,29 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = Components);
 	TObjectPtr<UFloatingPawnMovement> Movement;
 
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input");
+	TObjectPtr<UInputAction> IA_Roatate;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input");
+	TObjectPtr<UInputAction> IA_Fire;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input");
+	TObjectPtr<UInputAction> IA_Boost;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Data");
+	TSubclassOf<ARocket> RocketTemplate;
+
+	void Rotate(const FInputActionValue Value);
+
 	void Pitch(float Value);
 
 	void Roll(float Value);
 
-	void Fire();
+	void Fire(const FInputActionValue Value);
 
-	void Boost();
+	void Boost(const FInputActionValue Value);
 
-	void UnBoost();
+	void UnBoost(const FInputActionValue Value);
 
 	void RotatePropeller(USceneComponent* Where, float RotaionSpeed);
 
@@ -82,5 +99,6 @@ public:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = Data);
 	float BoostValue = 0.5f;
+
 
 };
