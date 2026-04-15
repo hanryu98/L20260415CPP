@@ -9,6 +9,7 @@
 #include "Camera/CameraComponent.h"
 #include "GameFramework/FloatingPawnMovement.h"
 #include "GameFramework/SpringArmComponent.h"
+
 #include "Kismet/GameplayStatics.h"
 #include "MyStaticMeshComponent.h"
 #include "MyActor.h"
@@ -19,6 +20,8 @@ AMyPawn::AMyPawn()
 	// Set this pawn to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
 
+
+	//
 	Box = CreateDefaultSubobject<UBoxComponent>(TEXT("Box"));
 	RootComponent = Box;
 	Box->SetBoxExtent(FVector(40.0f, 44.2f, 12.4f));
@@ -49,6 +52,7 @@ AMyPawn::AMyPawn()
 		Left->SetStaticMesh(SM_Propeller.Object);
 		Right->SetStaticMesh(SM_Propeller.Object);
 	}
+
 	Left->SetRelativeLocation(FVector(37.0f, -21.0f, 0.0f));
 	Right->SetRelativeLocation(FVector(37.0f, 21.0f, 0.0f));
 

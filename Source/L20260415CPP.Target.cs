@@ -8,7 +8,7 @@ public class L20260415CPPTarget : TargetRules
 	public L20260415CPPTarget(TargetInfo Target) : base(Target)
 	{
 		Type = TargetType.Game;
-		DefaultBuildSettings = BuildSettingsVersion.V6;
+		DefaultBuildSettings = BuildSettingsVersion.Latest;
 
 		ExtraModuleNames.AddRange( new string[] { "L20260415CPP" } );
 	}
