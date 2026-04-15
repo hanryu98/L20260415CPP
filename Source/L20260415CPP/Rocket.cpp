@@ -1,45 +1,30 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
+#pragma once
 
-#include "Rocket.h"
+#include "CoreMinimal.h"
+#include "GameFramework/Actor.h"
 
-// Sets default values
-ARocket::ARocket()
+#include "Rocket.generated.h"
+
+UCLASS()
+class L20260415CPP_API ARocket : public AActor
 {
- 	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
-	PrimaryActorTick.bCanEverTick = true;
+	GENERATED_BODY()
 
-}
+public:
+	// Sets default values for this actor's properties
+	ARocket();
 
-// Called when the game starts or when spawned
-void ARocket::BeginPlay()
-{
-	Super::BeginPlay();
+protected:
+	// Called when the game starts or when spawned
+	virtual void BeginPlay() override;
 
-	FLatentActionInfo F;
-	F.CallbackTarget = this;
-	F.ExecutionFunction = FName(TEXT(""));
-	F.Linkage = 1;
-	F.UUID = 0;
+	UFUNCTION()
+	void DelayFunction();
 
-	
-	UKismetSystemLibrary::Delay(GetWorld(), 3.0f, F);
-	
+public:
+	// Called every frame
+	virtual void Tick(float DeltaTime) override;
 
-}
-
-void ARocket::DelayFunction()
-{
-	UE_Log(LogTemp, Warning, TEXT("DelayFunction"));
-}
-
-
-
-
-// Called every frame
-void ARocket::Tick(float DeltaTime)
-{
-	Super::Tick(DeltaTime);
-
-}
-
+};

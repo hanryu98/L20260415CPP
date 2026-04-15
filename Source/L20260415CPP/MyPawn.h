@@ -6,7 +6,9 @@
 #include "GameFramework/Pawn.h"
 #include "InputAction.h"
 #include <EnhancedInputLibrary.h>
+
 #include "MyPawn.generated.h"
+
 
 class UBoxComponent;
 class UStaticComponent;
@@ -38,6 +40,20 @@ public:
 	// Called to bind functionality to input
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 
+	void Rotate(const FInputActionValue& Value);
+
+	void Pitch(float Value);
+
+	void Roll(float Value);
+
+	void Fire(const FInputActionValue& Value);
+
+	void Boost(const FInputActionValue& Value);
+
+	void UnBoost(const FInputActionValue& Value);
+
+	void RotatePropeller(USceneComponent* Where, float RotaionSpeed);
+
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = Components);
 	TObjectPtr<UBoxComponent> Box;
 
@@ -63,7 +79,7 @@ public:
 	TObjectPtr<UFloatingPawnMovement> Movement;
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input");
-	TObjectPtr<UInputAction> IA_Roatate;
+	TObjectPtr<UInputAction> IA_Rotate;
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input");
 	TObjectPtr<UInputAction> IA_Fire;
@@ -72,33 +88,9 @@ public:
 	TObjectPtr<UInputAction> IA_Boost;
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Data");
-	TSubclassOf<ARocket> RocketTemplate;
+	TSubclassOf<ARocket> RocketTemplate; 
 
-	void Rotate(const FInputActionValue Value);
 
-	void Pitch(float Value);
-
-	void Roll(float Value);
-
-	void Fire(const FInputActionValue Value);
-
-	void Boost(const FInputActionValue Value);
-
-	void UnBoost(const FInputActionValue Value);
-
-	void RotatePropeller(USceneComponent* Where, float RotaionSpeed);
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = Data);
-	float MoveSpeed = 1000.0f;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = Data);
-	float RotationSpeed = 60.0f;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = Data);
-	float PropellerRotationSpeed = 7200.0f;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = Data);
-	float BoostValue = 0.5f;
 
 
 };

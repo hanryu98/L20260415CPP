@@ -135,7 +135,7 @@ void AMyPawn::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 	PlayerInputComponent->BindAction(TEXT("Boost"), EInputEvent::IE_Released, this, &AMyPawn::UnBoost)*/;
 }
 
-void AMyPawn::Rotate(const FInputActionValue Value)
+void AMyPawn::Rotate(const FInputActionValue& Value)
 {
 	FVector2D Rot = Value.Get<FVector2D>();
 	Rot = Rot * UGameplayStatics::GetWorldDeltaSeconds(GetWorld()) * 60.0f;
@@ -153,19 +153,19 @@ void AMyPawn::Roll(float Value)
 	AddActorLocalRotation(FRotator(0, 0, RotationSpeed * Value * UGameplayStatics::GetWorldDeltaSeconds(GetWorld())));
 }
 
-void AMyPawn::Fire(const FInputActionValue Value)
+void AMyPawn::Fire(const FInputActionValue& Value)
 {
 	GetWorld()->SpawnActor<AMyActor>(AMyActor::StaticClass(), Arrow->K2_GetComponentToWorld());
 	GetWorld()->SpawnActor<ARocket>(RocketTemplate, Arrow->K2_GetComponentToWorld());
 
 }
 
-void AMyPawn::Boost(const FInputActionValue Value)
+void AMyPawn::Boost(const FInputActionValue& Value)
 {
 	BoostValue = 1.0f;
 }
 
-void AMyPawn::UnBoost(const FInputActionValue Value)
+void AMyPawn::UnBoost(const FInputActionValue& Value)
 {
 	BoostValue = 0.5f;
 }
